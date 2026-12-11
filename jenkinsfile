@@ -1,0 +1,44 @@
+
+pipeline {
+    agent any
+
+    stages {
+
+        stage('Checkout') {
+            steps {
+                echo 'Getting project source code...'
+                checkout scm
+            }
+        }
+
+        stage('Backup Files') {
+            steps {
+                echo 'Starting automatic file backup...'
+                bat 'python backup.py'
+            }
+        }
+
+        stage('Verify Backup') {
+            steps {
+                echo 'Verifying backup files...'
+                bat 'python verify.py'
+            }
+        }
+
+        stage('Completed') {
+            steps {
+                echo 'File backup and verification completed!'
+            }
+        }
+    }
+
+    post {
+        success {
+            echo 'SUCCESS: Backup process completed!'
+        }
+
+        failure {
+            echo 'ERROR: Backup process failed!'
+        }
+    }
+}
