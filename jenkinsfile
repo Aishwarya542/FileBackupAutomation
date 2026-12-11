@@ -14,14 +14,14 @@ pipeline {
         stage('Backup Files') {
             steps {
                 echo 'Starting automatic file backup...'
-                bat 'python backup.py'
+                bat '"C:\\Users\\Aishwarya Y\\AppData\\Local\\Python\\pythoncore-3.15-64\\python.exe" backup.py'
             }
         }
 
         stage('Verify Backup') {
             steps {
                 echo 'Verifying backup files...'
-                bat 'python verify.py'
+                bat '"C:\\Users\\Aishwarya Y\\AppData\\Local\\Python\\pythoncore-3.15-64\\python.exe" verify.py'
             }
         }
 
